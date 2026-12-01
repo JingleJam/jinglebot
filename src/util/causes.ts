@@ -7,9 +7,7 @@ const causesBreakdown = (stats: Stats, env: Env) =>
     stats.causes
         .map((cause) => {
             return bold(
-                `${emojiCauses(env, cause.name)} [${cause.name}](${
-                    cause.url
-                }): ${money("£", cause.raised)}`,
+                `${emojiCauses(env, cause.name)} [${cause.name}](<${cause.url}>): ${money("£", cause.raised)}`,
             );
         })
         .join("\n");
